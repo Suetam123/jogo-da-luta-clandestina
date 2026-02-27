@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Underground Fight Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== TELA DE SELEÇÃO ===== -->
+  <div id="tela-selecao">
+    <h1>Underground Fight Club</h1>
+    <p class="subtitulo">ESCOLHA SEU LUTADOR</p>
+    <div id="grid-selecao"></div>
+    <div id="btn-lutar-wrap" style="display:none">
+      <button id="btn-lutar" onclick="confirmarLuta()">⚡ LUTAR!</button>
+    </div>
+    <p class="dica" id="dica-texto">clique em um lutador para selecionar</p>
+  </div>
+
+  <!-- ===== TELA DE LUTA ===== -->
+  <div id="tela-luta" style="display:none">
+    <h1>Underground Fight Club</h1>
+
+    <div id="arena">
+      <div id="fighter1">
+        <p id="avatar1">👤</p>
+        <h2 id="name1">???</h2>
+        <p id="nick1">aguardando...</p>
+        <ul id="stats1"></ul>
+      </div>
+      <div id="vs"><h2>VS</h2></div>
+      <div id="fighter2">
+        <p id="avatar2">👤</p>
+        <h2 id="name2">???</h2>
+        <p id="nick2">aguardando...</p>
+        <ul id="stats2"></ul>
+      </div>
+    </div>
+
+    <div id="luta-animacao">
+      <div class="fighter-wrap p1">
+        <svg width="80" height="110" viewBox="0 0 80 110">
+          <rect x="6" y="32" width="12" height="26" rx="6" fill="#f5c080"/>
+          <rect x="24" y="2" width="28" height="26" rx="6" fill="#f5c080"/>
+          <rect x="24" y="2" width="28" height="8" rx="4" fill="#1a0a00"/>
+          <rect x="24" y="6" width="6" height="8" fill="#1a0a00"/>
+          <rect x="28" y="12" width="8" height="3" rx="1" fill="#3a1a00" transform="rotate(-8 28 12)"/>
+          <rect x="42" y="12" width="8" height="3" rx="1" fill="#3a1a00" transform="rotate(8 42 12)"/>
+          <rect x="29" y="16" width="5" height="5" rx="1" fill="#1a1a1a"/>
+          <rect x="43" y="16" width="5" height="5" rx="1" fill="#1a1a1a"/>
+          <rect x="31" y="17" width="2" height="2" fill="white"/>
+          <rect x="45" y="17" width="2" height="2" fill="white"/>
+          <rect x="37" y="20" width="4" height="3" rx="1" fill="#e0a060"/>
+          <rect x="29" y="24" width="18" height="4" rx="2" fill="#8b0000"/>
+          <rect x="31" y="24" width="3" height="3" fill="white"/>
+          <rect x="35" y="24" width="3" height="3" fill="white"/>
+          <rect x="39" y="24" width="3" height="3" fill="white"/>
+          <rect x="43" y="24" width="3" height="3" fill="white"/>
+          <rect x="20" y="30" width="36" height="30" rx="4" fill="#e8001d"/>
+          <rect x="24" y="36" width="10" height="4" rx="2" fill="#c00010"/>
+          <rect x="42" y="36" width="10" height="4" rx="2" fill="#c00010"/>
+          <rect x="28" y="44" width="6" height="4" rx="2" fill="#c00010"/>
+          <rect x="42" y="44" width="6" height="4" rx="2" fill="#c00010"/>
+          <rect x="20" y="58" width="36" height="18" rx="3" fill="#c00010"/>
+          <rect x="36" y="58" width="4" height="18" fill="#a00008"/>
+          <g class="perna-tras">
+            <rect x="20" y="74" width="14" height="30" rx="6" fill="#f5c080"/>
+            <rect x="16" y="100" width="20" height="8" rx="3" fill="#1a1a1a"/>
+          </g>
+          <g class="perna-frente">
+            <rect x="42" y="74" width="14" height="30" rx="6" fill="#f5c080"/>
+            <rect x="40" y="100" width="20" height="8" rx="3" fill="#1a1a1a"/>
+          </g>
+          <g class="braco-soco">
+            <rect x="56" y="32" width="12" height="22" rx="6" fill="#f5c080"/>
+            <rect x="54" y="50" width="18" height="14" rx="5" fill="#e8001d"/>
+            <rect x="54" y="50" width="18" height="5" rx="3" fill="#c00010"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="impacto"></div>
+
+      <div class="fighter-wrap p2">
+        <svg width="80" height="110" viewBox="0 0 80 110">
+          <rect x="6" y="32" width="12" height="26" rx="6" fill="#d4a96a"/>
+          <rect x="24" y="2" width="28" height="26" rx="6" fill="#d4a96a"/>
+          <rect x="32" y="0" width="12" height="12" rx="2" fill="#1a1a1a"/>
+          <rect x="34" y="-4" width="8" height="8" rx="2" fill="#1a1a1a"/>
+          <rect x="28" y="13" width="8" height="3" rx="1" fill="#2a1a00"/>
+          <rect x="42" y="13" width="8" height="3" rx="1" fill="#2a1a00"/>
+          <rect x="29" y="17" width="5" height="3" rx="1" fill="#1a1a1a"/>
+          <rect x="43" y="17" width="5" height="3" rx="1" fill="#1a1a1a"/>
+          <rect x="31" y="17" width="2" height="2" fill="white"/>
+          <rect x="45" y="17" width="2" height="2" fill="white"/>
+          <rect x="37" y="20" width="4" height="3" rx="1" fill="#c09050"/>
+          <rect x="31" y="25" width="14" height="3" rx="1" fill="#8a6040"/>
+          <rect x="40" y="14" width="2" height="10" rx="1" fill="#b08050"/>
+          <rect x="20" y="30" width="36" height="30" rx="4" fill="#1a1a8c"/>
+          <rect x="24" y="36" width="10" height="4" rx="2" fill="#11116a"/>
+          <rect x="42" y="36" width="10" height="4" rx="2" fill="#11116a"/>
+          <rect x="28" y="44" width="6" height="4" rx="2" fill="#11116a"/>
+          <rect x="42" y="44" width="6" height="4" rx="2" fill="#11116a"/>
+          <rect x="20" y="58" width="36" height="18" rx="3" fill="#11116a"/>
+          <rect x="36" y="58" width="4" height="18" fill="#0a0a50"/>
+          <g class="perna-tras">
+            <rect x="20" y="74" width="14" height="30" rx="6" fill="#d4a96a"/>
+            <rect x="16" y="100" width="20" height="8" rx="3" fill="#222"/>
+          </g>
+          <g class="perna-frente">
+            <rect x="42" y="74" width="14" height="30" rx="6" fill="#d4a96a"/>
+            <rect x="40" y="100" width="20" height="8" rx="3" fill="#222"/>
+          </g>
+          <g class="braco-soco">
+            <rect x="56" y="32" width="12" height="22" rx="6" fill="#d4a96a"/>
+            <rect x="54" y="50" width="18" height="14" rx="5" fill="#1a1a8c"/>
+            <rect x="54" y="50" width="18" height="5" rx="3" fill="#11116a"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="chao-brilho"></div>
+    </div>
+
+    <p id="resultado"></p>
+    <button onclick="voltarSelecao()">⬅ TROCAR LUTADOR</button>
+    <button onclick="lutarNovamente()">⚡ LUTAR DE NOVO</button>
+  </div>
+
+  <script>
+
+    const elenco = [
+      { nome: "Viktor Caveira",  apelido: '"O Inquebrável"',  avatar: "💀", cor: "#e8001d", forca: 90, agilidade: 60, resistencia: 85 },
+      { nome: "Killa Feroz",     apelido: '"Punho de Ferro"', avatar: "🥊", cor: "#ff6600", forca: 75, agilidade: 95, resistencia: 65 },
+      { nome: "Dante Navalha",   apelido: '"Lâmina Viva"',   avatar: "⚔️", cor: "#9900cc", forca: 80, agilidade: 80, resistencia: 70 },
+      { nome: "Sombra Maldito",  apelido: '"O Fantasma"',    avatar: "🔥", cor: "#00aa44", forca: 70, agilidade: 90, resistencia: 75 },
+      { nome: "Binho Tormenta",  apelido: '"O Açougueiro"',  avatar: "👊", cor: "#cc8800", forca: 95, agilidade: 55, resistencia: 90 },
+      { nome: "Tião Silêncio",   apelido: '"Osso Quebrado"', avatar: "🗡️", cor: "#0066cc", forca: 65, agilidade: 85, resistencia: 80 },
+      { nome: "Jonas Pesadelo",  apelido: '"Três Costelas"', avatar: "💥", cor: "#cc0066", forca: 85, agilidade: 70, resistencia: 78 },
+      { nome: "Ramos Infernal",  apelido: '"Dente de Ouro"', avatar: "🩸", cor: "#006666", forca: 78, agilidade: 78, resistencia: 82 },
+    ];
+
+    const metodos = [
+      "por nocaute fulminante", "por estrangulamento",
+      "por soco na garganta", "por cabeçada brutal",
+      "por mata-leão", "por joelhada certeira",
+      "por golpe proibido", "por cotovelada no 3º round"
+    ];
+
+    let lutadorEscolhido = null;
+    let adversarioEscolhido = null;
+
+    function montarSelecao() {
+      const grid = document.getElementById("grid-selecao");
+      grid.innerHTML = "";
+
+      elenco.forEach(function(lutador, indice) {
+        const card = document.createElement("div");
+        card.className = "card-selecao";
+        card.id = "card-" + indice;
+        card.innerHTML = `
+          <div class="card-boneco">${bonecoPequeno(lutador.cor)}</div>
+          <div class="card-nome">${lutador.nome}</div>
+          <div class="card-apelido">${lutador.apelido}</div>
+          <div class="card-stats">
+            <span>💪 ${lutador.forca}</span>
+            <span>⚡ ${lutador.agilidade}</span>
+            <span>🛡️ ${lutador.resistencia}</span>
+          </div>
+        `;
+        card.onclick = function() { selecionarLutador(indice); };
+        grid.appendChild(card);
+      });
+    }
+
+    function bonecoPequeno(cor) {
+      const escuro = escurecerCor(cor);
+      return `
+        <svg width="44" height="62" viewBox="0 0 44 62" style="image-rendering:pixelated">
+          <rect x="13" y="1" width="16" height="14" rx="4" fill="#f5c080"/>
+          <rect x="13" y="1" width="16" height="5" rx="3" fill="#1a0a00"/>
+          <rect x="16" y="8" width="3" height="3" rx="1" fill="#1a1a1a"/>
+          <rect x="24" y="8" width="3" height="3" rx="1" fill="#1a1a1a"/>
+          <rect x="10" y="17" width="22" height="18" rx="3" fill="${cor}"/>
+          <rect x="13" y="21" width="6" height="3" rx="1" fill="${escuro}"/>
+          <rect x="24" y="21" width="6" height="3" rx="1" fill="${escuro}"/>
+          <rect x="10" y="33" width="22" height="10" rx="2" fill="${escuro}"/>
+          <rect x="2" y="18" width="7" height="16" rx="3" fill="#f5c080"/>
+          <rect x="34" y="18" width="7" height="16" rx="3" fill="#f5c080"/>
+          <rect x="33" y="30" width="10" height="7" rx="3" fill="${cor}"/>
+          <rect x="10" y="43" width="9" height="17" rx="4" fill="#f5c080"/>
+          <rect x="24" y="43" width="9" height="17" rx="4" fill="#f5c080"/>
+          <rect x="7" y="57" width="13" height="5" rx="2" fill="#1a1a1a"/>
+          <rect x="23" y="57" width="13" height="5" rx="2" fill="#1a1a1a"/>
+        </svg>
+      `;
+    }
+
+    function escurecerCor(hex) {
+      const map = {
+        "#e8001d": "#a00010",
+        "#ff6600": "#bb4400",
+        "#9900cc": "#660099",
+        "#00aa44": "#007730",
+        "#cc8800": "#996600",
+        "#0066cc": "#004499",
+        "#cc0066": "#990044",
+        "#006666": "#004444",
+      };
+      return map[hex] || "#222";
+    }
+
+    function selecionarLutador(indice) {
+      lutadorEscolhido = elenco[indice];
+
+      let advIndice;
+      do { advIndice = Math.floor(Math.random() * elenco.length); }
+      while (advIndice === indice);
+      adversarioEscolhido = elenco[advIndice];
+
+      elenco.forEach(function(_, i) {
+        const card = document.getElementById("card-" + i);
+        card.classList.remove("selecionado", "adversario", "escurecido");
+        if (i === indice) {
+          card.classList.add("selecionado");
+        } else if (i === advIndice) {
+          card.classList.add("adversario");
+        } else {
+          card.classList.add("escurecido");
+        }
+      });
+
+      document.getElementById("btn-lutar-wrap").style.display = "block";
+      document.getElementById("dica-texto").textContent =
+        lutadorEscolhido.nome + " vs " + adversarioEscolhido.nome;
+    }
+
+    function confirmarLuta() {
+      document.getElementById("tela-selecao").style.display = "none";
+      document.getElementById("tela-luta").style.display = "block";
+      iniciarLuta();
+    }
+
+    function iniciarLuta() {
+      mostrarLutador(1, lutadorEscolhido);
+      mostrarLutador(2, adversarioEscolhido);
+
+      document.getElementById("resultado").innerHTML = "";
+      document.getElementById("luta-animacao").style.display = "flex";
+
+      setTimeout(function() {
+        document.getElementById("luta-animacao").style.display = "none";
+        calcularVencedor(lutadorEscolhido, adversarioEscolhido);
+      }, 2500);
+    }
+
+    function mostrarLutador(numero, lutador) {
+      document.getElementById("avatar" + numero).textContent = lutador.avatar;
+      document.getElementById("name" + numero).textContent = lutador.nome;
+      document.getElementById("nick" + numero).textContent = lutador.apelido;
+      document.getElementById("stats" + numero).innerHTML = `
+        <li>Força: ${lutador.forca}</li>
+        <li>Agilidade: ${lutador.agilidade}</li>
+        <li>Resistência: ${lutador.resistencia}</li>
+      `;
+    }
+
+    function calcularVencedor(l1, l2) {
+      const total1 = l1.forca + l1.agilidade + l1.resistencia + Math.floor(Math.random() * 40);
+      const total2 = l2.forca + l2.agilidade + l2.resistencia + Math.floor(Math.random() * 40);
+      const metodo = metodos[Math.floor(Math.random() * metodos.length)];
+      const vencedor = total1 >= total2 ? l1.nome : l2.nome;
+
+      document.getElementById("resultado").innerHTML = `
+        🏆 ${vencedor} VENCE!<br>
+        <span id="metodo">${metodo}</span>
+      `;
+    }
+
+    function lutarNovamente() {
+      iniciarLuta();
+    }
+
+    function voltarSelecao() {
+      document.getElementById("tela-luta").style.display = "none";
+      document.getElementById("tela-selecao").style.display = "block";
+    }
+
+    montarSelecao();
+
+  </script>
+</body>
+</html>

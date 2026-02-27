@@ -1,0 +1,310 @@
+body {
+  background-color: #0a0a0a;
+  color: #c8c8c8;
+  font-family: 'Arial Black', sans-serif;
+  text-align: center;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+h1 {
+  color: white;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 3px 3px 0 #e8001d;
+  margin-bottom: 10px;
+}
+
+.subtitulo {
+  color: #e8001d;
+  letter-spacing: 6px;
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+}
+
+.dica {
+  color: #555;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  margin-top: 16px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+#btn-lutar-wrap { margin-top: 24px; }
+
+#btn-lutar {
+  background: #f5c518;
+  color: #000;
+  font-size: 1.2rem;
+  padding: 16px 50px;
+  letter-spacing: 4px;
+  animation: pulsar-btn 0.6s infinite alternate;
+}
+
+#btn-lutar:hover { background: #ffd740; }
+
+@keyframes pulsar-btn {
+  from { transform: scale(1); box-shadow: 0 0 10px rgba(245,197,24,0.4); }
+  to   { transform: scale(1.04); box-shadow: 0 0 24px rgba(245,197,24,0.8); }
+}
+
+#grid-selecao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.card-selecao {
+  background: #1a1a1a;
+  border: 2px solid #333;
+  padding: 16px 12px;
+  width: 170px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  position: relative;
+}
+
+.card-selecao:hover { border-color: #888; transform: scale(1.04); }
+
+.card-selecao.selecionado {
+  border-color: #00ff88;
+  background: #001a0d;
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(0,255,136,0.4);
+}
+
+.card-selecao.selecionado::after {
+  content: '👤 VOCÊ';
+  position: absolute;
+  top: -12px; left: 50%;
+  transform: translateX(-50%);
+  background: #00ff88;
+  color: #000;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.card-selecao.adversario {
+  border-color: #e8001d;
+  background: #1a0000;
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(232,0,29,0.4);
+}
+
+.card-selecao.adversario::after {
+  content: '⚔️ ADVERSÁRIO';
+  position: absolute;
+  top: -12px; left: 50%;
+  transform: translateX(-50%);
+  background: #e8001d;
+  color: #fff;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.card-selecao.escurecido {
+  opacity: 0.35;
+  filter: grayscale(0.8);
+  transform: scale(0.96);
+  cursor: default;
+}
+
+.card-boneco {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.card-nome {
+  font-size: 0.78rem;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+  line-height: 1.2;
+}
+
+.card-apelido {
+  font-size: 0.65rem;
+  color: #888;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.card-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: #666;
+}
+
+#arena {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin: 20px auto;
+}
+
+#fighter1, #fighter2 {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 24px;
+  width: 260px;
+}
+
+#fighter1 p:first-child,
+#fighter2 p:first-child { font-size: 3rem; }
+
+h2 {
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 1.2rem;
+  margin: 8px 0 4px;
+}
+
+#vs h2 {
+  color: #e8001d;
+  font-size: 2.5rem;
+  text-shadow: 0 0 20px #e8001d;
+}
+
+ul { list-style: none; padding: 0; margin-top: 14px; text-align: left; }
+
+ul li {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #888;
+  padding: 4px 0;
+  border-bottom: 1px solid #222;
+}
+
+#resultado {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #f5c518;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 24px 0 16px;
+}
+
+#metodo {
+  display: block;
+  font-size: 0.9rem;
+  color: #888;
+  letter-spacing: 3px;
+  margin-top: 6px;
+  font-weight: normal;
+}
+
+button {
+  background: #e8001d;
+  color: white;
+  border: none;
+  font-family: 'Arial Black', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  padding: 14px 30px;
+  cursor: pointer;
+  text-transform: uppercase;
+  margin: 6px;
+}
+
+button:hover { background: #ff1a35; }
+
+#luta-animacao {
+  display: none;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 30px;
+  padding: 30px 40px 10px;
+  background: linear-gradient(180deg, #1a0000 0%, #0a0a0a 100%);
+  border-top: 3px solid #e8001d;
+  max-width: 500px;
+  margin: 20px auto;
+  position: relative;
+}
+
+#luta-animacao::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: #e8001d;
+  box-shadow: 0 0 20px #e8001d;
+}
+
+.chao-brilho {
+  position: absolute;
+  bottom: 4px; left: 0; right: 0;
+  height: 2px;
+  background: rgba(232,0,29,0.3);
+  animation: brilho-chao 0.5s infinite alternate;
+}
+
+@keyframes brilho-chao {
+  from { opacity: 0.5; }
+  to   { opacity: 1; }
+}
+
+.fighter-wrap.p1 { animation: avancar1 0.35s infinite alternate; }
+.fighter-wrap.p2 { transform: scaleX(-1); animation: avancar2 0.35s infinite alternate; }
+
+@keyframes avancar1 { from { transform: translateX(0); } to { transform: translateX(10px); } }
+@keyframes avancar2 { from { transform: scaleX(-1) translateX(0); } to { transform: scaleX(-1) translateX(10px); } }
+
+.braco-soco { animation: soco 0.35s infinite alternate; transform-origin: 0px 8px; }
+@keyframes soco {
+  from { transform: rotate(-15deg) translateX(0px); }
+  to   { transform: rotate(15deg) translateX(12px); }
+}
+
+.perna-frente { animation: perna-f 0.35s infinite alternate; transform-origin: 6px 0px; }
+.perna-tras   { animation: perna-t 0.35s infinite alternate; transform-origin: 6px 0px; }
+
+@keyframes perna-f { from { transform: rotate(-18deg); } to { transform: rotate(12deg); } }
+@keyframes perna-t { from { transform: rotate(12deg); } to { transform: rotate(-18deg); } }
+
+.impacto { position: absolute; left: 50%; top: 35%; transform: translate(-50%, -50%); }
+
+.impacto::before {
+  content: '✦';
+  font-size: 2.5rem;
+  color: #f5c518;
+  position: absolute;
+  top: 0; left: 0;
+  animation: impacto-gira 0.2s infinite alternate;
+  text-shadow: 0 0 10px #f5c518, 0 0 20px #f5c518;
+}
+
+.impacto::after {
+  content: '✦';
+  font-size: 1.2rem;
+  color: #fff;
+  position: absolute;
+  top: 12px; left: 10px;
+  animation: impacto-gira2 0.2s infinite alternate;
+}
+
+@keyframes impacto-gira {
+  from { transform: scale(0.8) rotate(0deg); opacity: 0.8; }
+  to   { transform: scale(1.4) rotate(45deg); opacity: 1; }
+}
+
+@keyframes impacto-gira2 {
+  from { transform: scale(1.2) rotate(45deg); }
+  to   { transform: scale(0.7) rotate(0deg); }
+}
